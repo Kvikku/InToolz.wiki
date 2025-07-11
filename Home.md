@@ -36,14 +36,6 @@ More functionality is planned for the profile section to mirror application func
 If you have other feature request, please post or comment in the discussion tab, and explain to the best of your abilities the desired feature. I appreciate a challenge!
 
 
-## Acknowledgments
-
-![](https://img.shields.io/badge/Thanks-green)
-- ChatGPT and Copilot Chat
-- Reddit
-- Stack overflow
-
-
 ## About the author
 
 I am a system administrator working primarly with Microsoft 365 services, such as Microsoft Intune and Microsoft 365 Defender. I have a bachelor's degree within system and network administration, and several infrastructure related IT certifications.

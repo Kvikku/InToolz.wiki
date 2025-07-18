@@ -51,6 +51,10 @@ The app registration requires the following permissions as type _Delegated_ (Not
 
 These permissions are needed to both read and write in the Intune environment.
 
+### API Permissions for import functionality
+
+If you are going to use the import functionality of the app, the app registration in the destination tenant must have read/write rights for groups if you wish to import groups.
+
 
 ## Authentication
 

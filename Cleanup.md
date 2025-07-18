@@ -2,6 +2,10 @@
 
 This feature allows you to bulk delete Intune and Entra content.
 
+The UI contains a data grid and controls to populate the grid with content from Intune and Entra.
+
+Content that remain in the grid will be deleted when you initiate the deletion process. You should therefore use the _Clear Selected_ or _Clear All_ buttons to remove content **that you do not want to delete.**
+
 # How to use
 
 1. Use the UI to search for or list all content you want to delete

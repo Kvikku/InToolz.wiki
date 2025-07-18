@@ -11,3 +11,8 @@ Content that remain in the grid will be have their name altered when you initiat
 2. Remove any content from the data grid that you do not want to rename
 3. Choose your desired prefix symbol (type of brackets) and keyword to place in the bracket.
 4. Click the _Rename_ button. A dialog will appear showing what the new name of the content will be. Confirm or abort the process
+
+
+# Planned functionality
+
+Currently, only a prefix with "()", "[]", or "{}" is supported with a keyword between the brackets. Other type of naming conventions and standards will be added in the future. Feel free to request one!

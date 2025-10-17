@@ -16,24 +16,7 @@ You will need access to an Azure tenant.
 
 ## App registration
 
-
-You will need to create an App Registration in your Azure tenant. 
-
-This application will be granted the necessary permissions to complete the deployments in Microsoft Intune.
-
-The application should look something like this:
-
-- Name - Intune Bulk Assignments (or whatever you want)
-- Supported account types - Accounts in this organization only
-- Redirect URL - Mobile and desktop clients - use the default provided in the GUI:
-   - http://localhost/
-
-_Do not tick any of the default URLs provided by Microsoft, or authentication will fail!_
-
-Image added below for clarity (how it should look when accessing redirect URLs/Authentication after adding the app reg):
-
-![image](https://github.com/user-attachments/assets/8f3596cb-bcdd-4ba2-8a76-6b68a8d95954)
-
+As of 17/10/2025 the app will now use the default Microsoft Graph Command Line Tools enterprise application in Entra ID. No need to create an app registration anymore!
 
 
 

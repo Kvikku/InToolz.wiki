@@ -23,7 +23,4 @@ All data processing occurs locally on the user's device.
 If changes are made to this privacy policy, the updated version will be made available through the Microsoft Store listing before the changes take effect.
 
 ## Contact
-If you have any questions about this privacy policy, please contact:
-
-**[Your Name or Organization Name]**  
-**[Your Contact Email Address]**
+If you have any questions about this privacy policy, please leave a comment or create an issue on this repository.

@@ -1,7 +1,5 @@
 # Privacy Policy
 
-**Effective Date:** [Insert date]
-
 ## Overview
 This application, **IntuneTools**, respects your privacy. It does not collect, store, or share any personal information about you or your device.
 

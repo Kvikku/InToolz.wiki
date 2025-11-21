@@ -2,9 +2,6 @@
 
 Functionality is being worked on that allows you to copy content from tenant A to tenant B (source to destination). This will help streamline the setup process of a new tenant.
 
-# Feedback wanted
-
-This feature is actively being developed and tested, so please feel free to submit feedback and bug reports! Everything is appreciated.
 
 # Pre reqs
 

@@ -49,7 +49,7 @@ Currently the following content can be migrated automatically:
 * Groups
 * Windows Expedite Policy
 
-# Content that are being worked on
+# Content that is being worked on
 
 * Conditional Access Policies
 * App protection

@@ -10,6 +10,7 @@ This feature allows you to add assignments for multiple policies, scripts apps a
 4. Select and remove the content **you do not want to assign** with the **remove selected** button
 5. Add filter if you want
 6. List all groups and highlight the groups you wish to assign content to (Only the highlighted groups will be included in the assignment)
+7. Click **Assign to groups**. A confirmation will appear summarizing the assignments you are about to do.
 
 
 # Tips and tricks

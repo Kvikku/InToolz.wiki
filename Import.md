@@ -47,27 +47,15 @@ Currently the following content can be migrated automatically:
 1. In the Settings page (gear icon), log in as source and destination tenant
 2. Open the Import page
 3. List all content in the source tenant
-
-## (Optional) Select group assignment
-
-If you would like to add group assignments you can check the box for that, and search and find the groups you want to include.
-
-Remove the groups you don't want to assign, just like you did with the Intune content.
+4. Highlight the content **you do not want to import** and use the **clear selected** button to remove them from the grid
+5. (Optional) Add groups and filters as assignment. They will be retrieved from the destination tenant
+6. Click the **Import** button
 
 
-## (Optional) Select assignment filters
-
-If you would like to add assignment filters you can check the box for that, and then highlight the filter you want.
 
 Please note that only one filter can be applied for each import, and filters are platform specific. If you include a Windows filter for a macOS settings catalog, things will not work out so good.
 
-## Import content
 
-When you are happy with the content, assignments (optional) and filters (optional) you click the _Import_ button. 
-
-A summary page will appear that details the import process.
-
-Further details are available in the deployment log, located at C:\users\\$USERNAME\appdata\local\IntuneAssignments
 
 # Known bugs and limitations
 

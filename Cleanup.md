@@ -8,6 +8,8 @@ Content that remain in the grid will be deleted when you initiate the deletion p
 
 # How to use
 
-1. Use the UI to search for or list all content you want to delete
-2. Remove any content from the data grid that you do not want to delete
-3. Click the Delete button. A confirmation dialog will appear. Confirm or abort
+1. In the Settings page (gear icon), log in as the tenant you wish to assign content in
+2. Open the Cleanup page
+3. Use the UI to search for or list all content you want to delete
+4. Remove any content from the data grid that you do not want to delete
+5. Click the Delete button. A confirmation dialog will appear. Confirm or abort

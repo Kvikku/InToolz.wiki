@@ -39,9 +39,3 @@ These permissions are needed to both read and write in the Intune environment.
 If you are going to use the import functionality of the app, the app registration in the destination tenant must have read/write rights for groups if you wish to import groups.
 
 
-## Authentication
-
-### User based authentication
-
-- Authenticate in the app with your Entra admin account. You will need to supply the tenant and application ID.
-

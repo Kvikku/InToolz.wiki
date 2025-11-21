@@ -44,38 +44,6 @@ Currently the following content can be migrated automatically:
 
 # How to use
 
-## Configure authentication
-Please follow these steps to start using the import functionality. It is recommended to have two browser sessions (or two different browsers) and being logged into both tenants for this part.
-
-* Copy the Tenant ID and Client ID from both the source and destination tenant
-* Start the application and navigate to "Intune Import-Export" from the home page. 
-
-![image](https://github.com/user-attachments/assets/b9573611-e37c-485c-934d-acc7885b7bef)
-
-* You've now arrived on the page for Import-Export. Click the Azure logo above "source" and enter the necessary information.
-
-![image](https://github.com/user-attachments/assets/658cd1fc-bd40-411c-9be9-16cfb3835da3)
-
-![image](https://github.com/user-attachments/assets/63d849e4-9af1-4f99-94a9-883885ec1352)
-
-* Click "Login", and complete the authentication in your browser to the source tenant. 
-* Repeat the same steps for "destination".
-
-If done correctly you will see a visual cue in the left menu indicating that both tenants have been authenticated to.
-
-![image](https://github.com/user-attachments/assets/4398ea45-76b0-4888-b4e5-5a937a7c05ec)
-
-
-## Select content from source tenant
-
-You may now select the content you want to migrate from the source tenant. 
-
-Click the content types (Settings catalog, device compliance, etc...) and either search for a name or list all. 
-
-The result will be displayed in the data grid below. 
-
-All content that remains in the data grid will be imported when you click the _Import_ button, so you must remove the content you don't want to deploy by highlighting them and clicking _Clear Selected_ button
-
 
 ## (Optional) Select group assignment
 

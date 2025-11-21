@@ -31,6 +31,7 @@ Currently the following content can be migrated automatically:
 * Apple BYOD profiles
 * Filters
 * Groups
+* Windows Expedite Policy
 
 # Content that are being worked on
 
@@ -38,7 +39,7 @@ Currently the following content can be migrated automatically:
 * App protection
 * App configuration
 * Applications
-* Windows Expedite Policy
+
 
 
 # How to use

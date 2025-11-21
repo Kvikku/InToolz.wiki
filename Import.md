@@ -44,6 +44,9 @@ Currently the following content can be migrated automatically:
 
 # How to use
 
+1. In the Settings page (gear icon), log in as source and destination tenant
+2. Open the Import page
+3. List all content in the source tenant
 
 ## (Optional) Select group assignment
 

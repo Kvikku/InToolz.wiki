@@ -1,7 +1,7 @@
 # Privacy Policy
 
 ## Overview
-This application, **IntuneTools**, respects your privacy. It does not collect, store, or share any personal information about you or your device.
+This application, **InToolz**, respects your privacy. It does not collect, store, or share any personal information about you or your device.
 
 ## Data Usage
 - The app processes your **Intune administrator account name** only while the application is running.  

@@ -3,14 +3,6 @@
 With this functionality you can copy content from tenant A to tenant B, and add assignments and filters in tenant B as the content is imported. This way you can set up a new tenant with a few easy steps from a master tenant.
 
 
-# Pre reqs
-
-You will need to create an app registration in both tenants. In the source tenant you will need read rights, and in the destination tenant you will need read and write.
-
-[Please see the pre reqs section for details ](https://github.com/Kvikku/IntuneAssignments/wiki/Getting-started#prerequisites).
-
-
-
 
 # How to use
 

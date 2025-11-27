@@ -17,4 +17,4 @@ Content that remain in the grid will be have their name altered when you initiat
 
 # Planned functionality
 
-Currently, only a prefix with "()", "[]", or "{}" is supported with a keyword between the brackets. Other type of naming conventions and standards will be added in the future. Feel free to request one!
+Currently, only a prefix with "()", "[]", or "{}" is supported with a keyword between the brackets. Other type of naming conventions (such as suffix) and standards will be added in the future. Feel free to request one!

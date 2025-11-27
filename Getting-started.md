@@ -24,8 +24,8 @@ As of 17/10/2025 the app will now use the default Microsoft Graph Command Line T
 
 The app registration requires the following permissions as type _Delegated_ (Not _Application_).
 
-"User.Read",
-"Directory.Read.All",
+- "User.Read",
+- "Directory.Read.All",
 "Application.Read.All",
 "DelegatedPermissionGrant.Read.All",
 "DeviceManagementApps.ReadWrite.All",

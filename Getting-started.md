@@ -24,13 +24,17 @@ As of 17/10/2025 the app will now use the default Microsoft Graph Command Line T
 
 The app registration requires the following permissions as type _Delegated_ (Not _Application_).
 
-- DeviceManagementApps.ReadWrite.All
-- DeviceManagementConfiguration.ReadWrite.All
-- DeviceManagementManagedDevices.ReadWrite.All
-- DeviceManagementServiceConfig.ReadWrite.All
-- User.Read
-- Group.Read.All
-- Organization.Read.All
+"User.Read",
+"Directory.Read.All",
+"Application.Read.All",
+"DelegatedPermissionGrant.Read.All",
+"DeviceManagementApps.ReadWrite.All",
+"DeviceManagementCloudCA.ReadWrite.All",
+"DeviceManagementConfiguration.ReadWrite.All",
+"DeviceManagementManagedDevices.ReadWrite.All",
+"DeviceManagementRBAC.ReadWrite.All",
+"DeviceManagementScripts.ReadWrite.All",
+"DeviceManagementServiceConfig.ReadWrite.All"
 
 These permissions are needed to both read and write in the Intune environment.
 

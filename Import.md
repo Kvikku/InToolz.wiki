@@ -1,6 +1,6 @@
 # Introduction
 
-Functionality is being worked on that allows you to copy content from tenant A to tenant B (source to destination). This will help streamline the setup process of a new tenant.
+With this functionality you can copy content from tenant A to tenant B, and add assignments and filters in tenant B as the content is imported. This way you can set up a new tenant with a few easy steps from a master tenant.
 
 
 # Pre reqs

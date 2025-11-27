@@ -7,7 +7,6 @@ This application, **InToolz**, respects your privacy. It does not collect, store
 - The app processes your **Intune administrator account name** only while the application is running.  
 - This information is used **solely in memory** to authenticate and communicate with Microsoft Graph and Intune services.  
 - The account name is **not stored**, **logged**, or **transmitted** to any third party outside of Microsoft's APIs.  
-- No data is written to local files, databases, or remote servers by this app.
 
 ## Third-Party Services
 The application communicates directly with **Microsoft Graph API** as part of its intended functionality.  

@@ -13,22 +13,6 @@ If there are subjects or information you feel is missing, please do not hesitate
 
 In this section I will summarize quickly the core functionality of the app. Please refer to other pages in the wiki for a more detailed guide for how to use the app.
 
-### Intune applications
-
-- Bulk assign one or more applications to one or more Entra groups
-- Bulk delete one or more group assignments for one application
-- Bulk delete all assignments for one or more applications
-- Bulk update the description property for one or more applications
-- View existing group assignments for one application
-
-
-### Intune profiles
-
-- Bulk assign one or more profiles to one or more Entra groups
-- Bulk update the description property for one or more profiles
-- Bulk delete one or more assignments for one profile
-- Bulk delete all assignments for one or more profiles (currently limited to certain profile types)
-
 
 More functionality is planned for the profile section to mirror application functionality, but the scope of work is larger primarly due to how Intune/Graph API has many different types of profiles (Settings catalog, compliance, administrative templates, Android restrictions, macOS custom policy, etc...) and _all_ profile type has some unique quirk that requires it's own code that in most cases aren't re-usable for other types.
 

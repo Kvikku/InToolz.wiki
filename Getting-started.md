@@ -48,24 +48,24 @@ The app registration requires the following permissions as type _Delegated_ (Not
 
 ### Destination tenant
 
-"openid",
-"offline_access",
-"User.Read",
-"Directory.Read.All",
-"Policy.Read.All",
-"AuditLog.Read.All",
-"Reports.Read.All",
-"RoleManagement.Read.All",
-"Application.Read.All",
-"DelegatedPermissionGrant.Read.All",
-"DeviceManagementApps.Read.All",
-"DeviceManagementCloudCA.Read.All",
-"DeviceManagementConfiguration.Read.All",
-"DeviceManagementManagedDevices.Read.All",
-"DeviceManagementRBAC.Read.All",
-"DeviceManagementScripts.Read.All",
-"DeviceManagementServiceConfig.Read.All",
-"Group.ReadWrite.All"
+* "openid",
+* "offline_access",
+* "User.Read",
+* "Directory.Read.All",
+* "Policy.Read.All",
+* "AuditLog.Read.All",
+* "Reports.Read.All",
+* "RoleManagement.Read.All",
+* "Application.Read.All",
+* "DelegatedPermissionGrant.Read.All",
+* "DeviceManagementApps.Read.All",
+* "DeviceManagementCloudCA.Read.All",
+* "DeviceManagementConfiguration.Read.All",
+* "DeviceManagementManagedDevices.Read.All",
+* "DeviceManagementRBAC.Read.All",
+* "DeviceManagementScripts.Read.All",
+* "DeviceManagementServiceConfig.Read.All",
+* "Group.ReadWrite.All"
 
 
 These permissions are needed to both read and write in the Intune environment, to find groups for assignment, and to find the tenant name.

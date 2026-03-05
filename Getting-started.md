@@ -1,74 +1,81 @@
-Welcome to the IntuneAssignments wiki!
+# Getting Started
 
-# Prerequisites
 ![](https://img.shields.io/badge/START%20HERE-red)
 
+This guide covers everything you need before using InToolz.
 
-There are some requirements and prerequisites you will need to take care of before using the application. 
+---
 
-Please read through this section carefully.
+## Prerequisites
 
-## Azure tenant
+### Azure tenant access
 
-You will need access to an Azure tenant.
+You need access to at least one Azure / Entra ID tenant. For cross-tenant import scenarios, you'll need access to both a **source** (read from) and **destination** (write to) tenant.
 
+### Enterprise application
 
+InToolz uses the built-in **Microsoft Graph Command Line Tools** enterprise application in Entra ID — no custom app registration is required.
 
-## App registration
+> **Note:** If the enterprise application hasn't been used in your tenant before, an admin consent prompt may appear on first sign-in.
 
-As of 17/10/2025 the app will now use the default Microsoft Graph Command Line Tools enterprise application in Entra ID. No need to create an app registration anymore!
+---
 
+## Required API Permissions
 
+All permissions are **Delegated** (not Application). The scopes are requested automatically at sign-in via the Microsoft Graph Command Line Tools enterprise app.
 
-## API Permissions
+### Source tenant (read-only)
 
-### Source tenant
+The source tenant is where you **read** existing Intune content from.
 
-The app registration requires the following permissions as type _Delegated_ (Not _Application_)
+| Scope | Purpose |
+|-------|---------|
+| `openid`, `offline_access` | Authentication & token refresh |
+| `User.Read` | Read signed-in user profile |
+| `Directory.Read.All` | Resolve tenant name and directory objects |
+| `Policy.Read.All` | Read conditional access and auth policies |
+| `AuditLog.Read.All` | Read audit logs |
+| `Reports.Read.All` | Read usage reports |
+| `RoleManagement.Read.All` | Read role assignments |
+| `Application.Read.All` | Read app registrations |
+| `DelegatedPermissionGrant.Read.All` | Read delegated permission grants |
+| `DeviceManagementApps.Read.All` | Read Intune app management |
+| `DeviceManagementCloudCA.Read.All` | Read cloud-attached device config |
+| `DeviceManagementConfiguration.Read.All` | Read device configuration & policies |
+| `DeviceManagementManagedDevices.Read.All` | Read managed device info |
+| `DeviceManagementRBAC.Read.All` | Read Intune RBAC settings |
+| `DeviceManagementScripts.Read.All` | Read PowerShell & shell scripts |
+| `DeviceManagementServiceConfig.Read.All` | Read Intune service configuration |
+| `Group.ReadWrite.All` | Read groups for assignment lookups |
 
-* "openid",
-* "offline_access",
-* "User.Read",
-* "Directory.Read.All",
-* "Policy.Read.All",
-* "AuditLog.Read.All",
-* "Reports.Read.All",
-* "RoleManagement.Read.All",
-* "Application.Read.All",
-* "DelegatedPermissionGrant.Read.All",
-* "DeviceManagementApps.ReadWrite.All",
-* "DeviceManagementCloudCA.ReadWrite.All",
-* "DeviceManagementConfiguration.ReadWrite.All",
-* "DeviceManagementManagedDevices.ReadWrite.All",
-* "DeviceManagementRBAC.ReadWrite.All",
-* "DeviceManagementScripts.ReadWrite.All",
-* "DeviceManagementServiceConfig.ReadWrite.All",
-* "Group.ReadWrite.All"
+### Destination tenant (read-write)
 
+The destination tenant is where InToolz **creates, assigns, renames, and deletes** content.
 
-### Destination tenant
+| Scope | Purpose |
+|-------|---------|
+| `openid`, `offline_access` | Authentication & token refresh |
+| `User.Read` | Read signed-in user profile |
+| `Directory.Read.All` | Resolve tenant name and directory objects |
+| `Policy.Read.All` | Read conditional access and auth policies |
+| `AuditLog.Read.All` | Read audit logs |
+| `Reports.Read.All` | Read usage reports |
+| `RoleManagement.Read.All` | Read role assignments |
+| `Application.Read.All` | Read app registrations |
+| `DelegatedPermissionGrant.Read.All` | Read delegated permission grants |
+| `DeviceManagementApps.ReadWrite.All` | Manage Intune app management |
+| `DeviceManagementCloudCA.ReadWrite.All` | Manage cloud-attached device config |
+| `DeviceManagementConfiguration.ReadWrite.All` | Manage device configuration & policies |
+| `DeviceManagementManagedDevices.ReadWrite.All` | Manage managed devices |
+| `DeviceManagementRBAC.ReadWrite.All` | Manage Intune RBAC settings |
+| `DeviceManagementScripts.ReadWrite.All` | Manage PowerShell & shell scripts |
+| `DeviceManagementServiceConfig.ReadWrite.All` | Manage Intune service configuration |
+| `Group.ReadWrite.All` | Manage groups for assignment |
 
-* "openid",
-* "offline_access",
-* "User.Read",
-* "Directory.Read.All",
-* "Policy.Read.All",
-* "AuditLog.Read.All",
-* "Reports.Read.All",
-* "RoleManagement.Read.All",
-* "Application.Read.All",
-* "DelegatedPermissionGrant.Read.All",
-* "DeviceManagementApps.Read.All",
-* "DeviceManagementCloudCA.Read.All",
-* "DeviceManagementConfiguration.Read.All",
-* "DeviceManagementManagedDevices.Read.All",
-* "DeviceManagementRBAC.Read.All",
-* "DeviceManagementScripts.Read.All",
-* "DeviceManagementServiceConfig.Read.All",
-* "Group.ReadWrite.All"
+> **Tip:** The only difference between the two tenants is that **DeviceManagement\*** scopes are `Read.All` on the source and `ReadWrite.All` on the destination.
 
+---
 
-These permissions are needed to both read and write in the Intune environment, to find groups for assignment, and to find the tenant name.
+## Next steps
 
-
-
+Once you've verified tenant access and permissions, open InToolz and head to **Settings** to sign in to your tenants. See the other wiki pages for feature-specific guides.

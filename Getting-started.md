@@ -26,24 +26,24 @@ As of 17/10/2025 the app will now use the default Microsoft Graph Command Line T
 
 The app registration requires the following permissions as type _Delegated_ (Not _Application_)
 
-"openid",
-"offline_access",
-"User.Read",
-"Directory.Read.All",
-"Policy.Read.All",
-"AuditLog.Read.All",
-"Reports.Read.All",
-"RoleManagement.Read.All",
-"Application.Read.All",
-"DelegatedPermissionGrant.Read.All",
-"DeviceManagementApps.ReadWrite.All",
-"DeviceManagementCloudCA.ReadWrite.All",
-"DeviceManagementConfiguration.ReadWrite.All",
-"DeviceManagementManagedDevices.ReadWrite.All",
-"DeviceManagementRBAC.ReadWrite.All",
-"DeviceManagementScripts.ReadWrite.All",
-"DeviceManagementServiceConfig.ReadWrite.All",
-"Group.ReadWrite.All"
+* "openid",
+* "offline_access",
+* "User.Read",
+* "Directory.Read.All",
+* "Policy.Read.All",
+* "AuditLog.Read.All",
+* "Reports.Read.All",
+* "RoleManagement.Read.All",
+* "Application.Read.All",
+* "DelegatedPermissionGrant.Read.All",
+* "DeviceManagementApps.ReadWrite.All",
+* "DeviceManagementCloudCA.ReadWrite.All",
+* "DeviceManagementConfiguration.ReadWrite.All",
+* "DeviceManagementManagedDevices.ReadWrite.All",
+* "DeviceManagementRBAC.ReadWrite.All",
+* "DeviceManagementScripts.ReadWrite.All",
+* "DeviceManagementServiceConfig.ReadWrite.All",
+* "Group.ReadWrite.All"
 
 
 ### Destination tenant

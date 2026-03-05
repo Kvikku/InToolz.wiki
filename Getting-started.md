@@ -22,19 +22,50 @@ As of 17/10/2025 the app will now use the default Microsoft Graph Command Line T
 
 ## API Permissions
 
-The app registration requires the following permissions as type _Delegated_ (Not _Application_).
+### Source tenant
 
-- "User.Read",
-- "Directory.Read.All",
-- "Application.Read.All",
-- "DelegatedPermissionGrant.Read.All",
-- "DeviceManagementApps.ReadWrite.All",
-- "DeviceManagementCloudCA.ReadWrite.All",
-- "DeviceManagementConfiguration.ReadWrite.All",
-- "DeviceManagementManagedDevices.ReadWrite.All",
-- "DeviceManagementRBAC.ReadWrite.All",
-- "DeviceManagementScripts.ReadWrite.All",
-- "DeviceManagementServiceConfig.ReadWrite.All"
+The app registration requires the following permissions as type _Delegated_ (Not _Application_)
+
+"openid",
+"offline_access",
+"User.Read",
+"Directory.Read.All",
+"Policy.Read.All",
+"AuditLog.Read.All",
+"Reports.Read.All",
+"RoleManagement.Read.All",
+"Application.Read.All",
+"DelegatedPermissionGrant.Read.All",
+"DeviceManagementApps.ReadWrite.All",
+"DeviceManagementCloudCA.ReadWrite.All",
+"DeviceManagementConfiguration.ReadWrite.All",
+"DeviceManagementManagedDevices.ReadWrite.All",
+"DeviceManagementRBAC.ReadWrite.All",
+"DeviceManagementScripts.ReadWrite.All",
+"DeviceManagementServiceConfig.ReadWrite.All",
+"Group.ReadWrite.All"
+
+
+### Destination tenant
+
+"openid",
+"offline_access",
+"User.Read",
+"Directory.Read.All",
+"Policy.Read.All",
+"AuditLog.Read.All",
+"Reports.Read.All",
+"RoleManagement.Read.All",
+"Application.Read.All",
+"DelegatedPermissionGrant.Read.All",
+"DeviceManagementApps.Read.All",
+"DeviceManagementCloudCA.Read.All",
+"DeviceManagementConfiguration.Read.All",
+"DeviceManagementManagedDevices.Read.All",
+"DeviceManagementRBAC.Read.All",
+"DeviceManagementScripts.Read.All",
+"DeviceManagementServiceConfig.Read.All",
+"Group.ReadWrite.All"
 
 
 These permissions are needed to both read and write in the Intune environment, to find groups for assignment, and to find the tenant name.

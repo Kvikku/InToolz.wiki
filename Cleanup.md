@@ -54,10 +54,11 @@ The data grid and log console are separated by a **draggable splitter** — you 
 
 ### 1. Load Items into the Staging Area
 
-You have two ways to populate the staging area:
+You have three ways to populate the staging area:
 
 - **List All** — Click the **List All** button to fetch every supported resource from your tenant. This may take some time depending on how many resources exist.
 - **Search** — Type a query into the search box and click **Search** to find resources matching that term. Only items whose names match the query will be loaded.
+- **Find Unassigned** — Click the **Find Unassigned** button to discover content that has no group assignments. See [Finding Unassigned Content](#finding-unassigned-content) below for details.
 
 A loading overlay will appear while data is being fetched from Microsoft Graph.
 
@@ -102,12 +103,36 @@ If a Windows AutoPilot profile has active device assignments, you will be prompt
 
 ---
 
+## Finding Unassigned Content
+
+The **Find Unassigned** button helps you identify policies, scripts, and profiles that exist in your tenant but are not assigned to any group. This is useful for cleaning up stale or forgotten configurations that are no longer in use.
+
+### How It Works
+
+1. Click **Find Unassigned**. All toolbar and action buttons are disabled while the operation runs to prevent accidental actions on incomplete results.
+2. The tool fetches all assignable content types from Microsoft Graph. A progress bar tracks the operation.
+3. Each item is individually checked for group assignments. Only items with **no assignments** are added to the staging area — items that have assignments are filtered out and never shown.
+4. When complete, the staging area contains only unassigned content, ready for review and optional deletion.
+
+### Supported Content Types
+
+Find Unassigned checks all content types listed in [Supported Content Types](#supported-content-types) **except** Assignment Filters and Entra Security Groups, since those resource types do not have group assignments.
+
+### Tips for Finding Unassigned Content
+
+- **This operation can take a while** in large tenants, because each item requires a separate API call to check its assignments. The progress bar shows how many items have been checked.
+- **Review carefully before deleting.** An unassigned policy is not necessarily unused — it may be intentionally kept as a template or backup. Use Clear Selected to remove any items you want to keep.
+- **Combine with Search.** If you only want to check a specific category, use Search first to load a subset, then use Find Unassigned to filter to unassigned items within that set.
+
+---
+
 ## Toolbar Reference
 
 | Button | Icon | Description |
 |---|---|---|
 | **Search** | 🔍 | Search for resources matching the text in the search box |
 | **List All** | 📋 | Load all supported resources from the tenant |
+| **Find Unassigned** | 👤 | Find content with no group assignments |
 | **Clear Selected** | ➖ | Remove selected rows from the staging area |
 | **Clear All** | ✖ | Remove all rows from the staging area |
 | **Clear Log** | 🗑 | Clear the log console panel |
@@ -130,6 +155,7 @@ You can select log entries and use **Clear Log** to reset the console.
 ## Tips
 
 - **Start small.** Use Search with a specific query before using List All, especially in large tenants.
+- **Find stale content.** Use Find Unassigned to discover policies and scripts that may no longer be needed.
 - **Double-check the grid** before clicking Delete All. Remember, everything in the staging area will be deleted.
 - **Watch the log console** during deletion to catch any errors or skipped items in real time.
 - **Use multi-select** (Ctrl+Click or Shift+Click) to efficiently remove items you want to keep from the staging area.

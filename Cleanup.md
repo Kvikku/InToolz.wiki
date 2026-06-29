@@ -19,6 +19,7 @@ The Cleanup page supports deleting the following resource types:
 
 | Category | Content Type |
 |---|---|
+| Apps | Applications (Win32, Store, LOB, VPP, and more) |
 | Configuration | Settings Catalog policies |
 | Configuration | Device Configuration policies |
 | Compliance | Device Compliance policies |
@@ -34,7 +35,7 @@ The Cleanup page supports deleting the following resource types:
 | Updates | Windows Quality Update Policies |
 | Updates | Windows Quality Update Profiles |
 
-> **Note:** Application deletion is not supported on this page.
+> **Note:** Some application types (such as VPP apps with active user licenses or Store apps still assigned to groups) may fail to delete. The log console will report the specific error for any item that could not be removed.
 
 ---
 
@@ -54,11 +55,12 @@ The data grid and log console are separated by a **draggable splitter** — you 
 
 ### 1. Load Items into the Staging Area
 
-You have three ways to populate the staging area:
+You have four ways to populate the staging area:
 
 - **List All** — Click the **List All** button to fetch every supported resource from your tenant. This may take some time depending on how many resources exist.
-- **Search** — Type a query into the search box and click **Search** to find resources matching that term. Only items whose names match the query will be loaded.
-- **Find Unassigned** — Click the **Find Unassigned** button to discover content that has no group assignments. See [Finding Unassigned Content](#finding-unassigned-content) below for details.
+- **Search** — Type a query into the search box and click **Search** to find resources matching that term.
+- **Find Unassigned** — Click the **Find Unassigned** button to discover content that has no group assignments. See [Finding Unassigned Content](#finding-unassigned-content) below.
+- **Find Duplicates** — Click the **Find Duplicates** button to detect content with duplicate names. See [Finding Duplicate Content](#finding-duplicate-content) below.
 
 A loading overlay will appear while data is being fetched from Microsoft Graph.
 
@@ -74,7 +76,7 @@ Once items are loaded, they appear in the data grid. Each row represents a singl
 | **ID** | The unique Microsoft Graph identifier |
 | **Description** | The resource's description, if any |
 
-You can **sort** any column by clicking its header, and you can **right-click** rows to access a context menu with additional options.
+You can **sort** any column by clicking its header, and you can **right-click** rows to access a context menu with additional options including **View assignments** and **Copy cell**.
 
 ### 3. Refine the List
 
@@ -109,44 +111,71 @@ The **Find Unassigned** button helps you identify policies, scripts, and profile
 
 ### How It Works
 
-1. Click **Find Unassigned**. All toolbar and action buttons are disabled while the operation runs to prevent accidental actions on incomplete results.
+1. Click **Find Unassigned**. All toolbar and action buttons are disabled while the operation runs.
 2. The tool fetches all assignable content types from Microsoft Graph. A progress bar tracks the operation.
-3. Each item is individually checked for group assignments. Only items with **no assignments** are added to the staging area — items that have assignments are filtered out and never shown.
+3. Each item is individually checked for group assignments. Only items with **no assignments** are added to the staging area — items that have assignments are filtered out.
 4. When complete, the staging area contains only unassigned content, ready for review and optional deletion.
 
 ### Supported Content Types
 
 Find Unassigned checks all content types listed in [Supported Content Types](#supported-content-types) **except** Assignment Filters and Entra Security Groups, since those resource types do not have group assignments.
 
-### Tips for Finding Unassigned Content
+### Tips
 
 - **This operation can take a while** in large tenants, because each item requires a separate API call to check its assignments. The progress bar shows how many items have been checked.
-- **Review carefully before deleting.** An unassigned policy is not necessarily unused — it may be intentionally kept as a template or backup. Use Clear Selected to remove any items you want to keep.
-- **Combine with Search.** If you only want to check a specific category, use Search first to load a subset, then use Find Unassigned to filter to unassigned items within that set.
+- **Review carefully before deleting.** An unassigned policy is not necessarily unused — it may be kept as a template or backup.
+- **Right-click any row** and choose **View assignments** to double-check an item before staging it for deletion.
+
+---
+
+## Finding Duplicate Content
+
+The **Find Duplicates** button scans your tenant for content that has duplicate display names within the same content type. This is useful for identifying accidental duplicates, stale copies from imports, or redundant configurations that have built up over time.
+
+### How It Works
+
+1. Click **Find Duplicates**. All toolbar and action buttons are disabled while the scan runs.
+2. The tool fetches all supported content types from Microsoft Graph and groups items by name within each content type.
+3. Any group with more than one item with the same name is considered a set of duplicates. All items in a duplicate group are loaded into the **Duplicates** tab.
+4. Duplicates are **automatically selected** in the grid, with one item per duplicate group left unselected (the one to keep). You can adjust this selection before deleting.
+
+### Reviewing Duplicates
+
+The duplicates grid shows items grouped by name. Items that are pre-selected for deletion are highlighted. Before proceeding:
+
+- **Review the selection.** Deselect any items you want to keep.
+- **Right-click** to view assignments — if one copy is assigned and the other is not, you likely want to keep the assigned one.
+- **Compare descriptions and platforms** to make sure you are keeping the correct version.
+
+### Deleting Duplicates
+
+Once you are happy with the selection, click **Delete Selected** in the Duplicates tab. The same confirmation and progress flow applies as for the main Delete All operation.
 
 ---
 
 ## Toolbar Reference
 
-| Button | Icon | Description |
-|---|---|---|
-| **Search** | 🔍 | Search for resources matching the text in the search box |
-| **List All** | 📋 | Load all supported resources from the tenant |
-| **Find Unassigned** | 👤 | Find content with no group assignments |
-| **Clear Selected** | ➖ | Remove selected rows from the staging area |
-| **Clear All** | ✖ | Remove all rows from the staging area |
-| **Clear Log** | 🗑 | Clear the log console panel |
-| **Delete All** | 🗑 (red) | Permanently delete all items currently in the staging area |
+| Button | Description |
+|---|---|
+| **Search** | Search for resources matching the text in the search box |
+| **List All** | Load all supported resources from the tenant |
+| **Find Unassigned** | Find content with no group assignments |
+| **Find Duplicates** | Detect content with duplicate display names |
+| **Clear Selected** | Remove selected rows from the staging area |
+| **Clear All** | Remove all rows from the staging area |
+| **Clear Log** | Clear the log console panel |
+| **Delete All** (red) | Permanently delete all items in the staging area |
+| **Export CSV** | Export the current grid contents to a CSV file |
 
 ---
 
 ## Log Console
 
-The log console on the right side of the page provides timestamped entries for every operation. Each entry includes:
+The log console provides timestamped entries for every operation. Each entry includes:
 
 - **Timestamp** — When the event occurred.
 - **Level indicator** — Visual indicator of the log severity (info, warning, error).
-- **Message** — Description of what happened.
+- **Message** — Description of what happened, including the item's display name.
 
 You can select log entries and use **Clear Log** to reset the console.
 
@@ -156,6 +185,7 @@ You can select log entries and use **Clear Log** to reset the console.
 
 - **Start small.** Use Search with a specific query before using List All, especially in large tenants.
 - **Find stale content.** Use Find Unassigned to discover policies and scripts that may no longer be needed.
+- **Clean up duplicates.** Use Find Duplicates after bulk imports to catch any accidental double-imports.
 - **Double-check the grid** before clicking Delete All. Remember, everything in the staging area will be deleted.
 - **Watch the log console** during deletion to catch any errors or skipped items in real time.
 - **Use multi-select** (Ctrl+Click or Shift+Click) to efficiently remove items you want to keep from the staging area.

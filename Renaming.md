@@ -17,6 +17,7 @@ The Renaming page supports updating the following resource types:
 
 | Category | Content Type |
 |---|---|
+| Apps | Applications |
 | Configuration | Settings Catalog policies |
 | Configuration | Device Configuration policies |
 | Compliance | Device Compliance policies |
@@ -31,7 +32,6 @@ The Renaming page supports updating the following resource types:
 | Updates | Windows Feature Updates |
 | Updates | Windows Quality Update Policies |
 | Updates | Windows Quality Update Profiles |
-| Apps | Applications |
 
 ---
 
@@ -49,7 +49,7 @@ The data grid and log console are separated by a **draggable splitter** that you
 
 ## Rename Modes
 
-The Renaming page offers three modes, selectable from the **Rename Configuration** dropdown:
+The Renaming page offers six modes, selectable from the **Rename Configuration** dropdown:
 
 ### Add Prefix
 
@@ -63,13 +63,9 @@ Prepends a prefix to the display name of each staged item. You provide the prefi
 
 If an item already has a prefix in brackets, the existing prefix is **replaced** with the new one rather than stacking multiple prefixes.
 
-### Description
-
-Replaces the description field of each staged item with the text you provide. This does not affect the display name.
-
 ### Remove Prefix
 
-Strips an existing bracketed prefix from the display name of each staged item. No text input is required for this mode — the tool automatically detects prefixes enclosed in `()`, `[]`, or `{}` and removes them.
+Strips an existing bracketed prefix from the display name of each staged item. No text input is required — the tool automatically detects prefixes enclosed in `()`, `[]`, or `{}` and removes them.
 
 For example:
 - `(IT) My Policy Name` → `My Policy Name`
@@ -77,6 +73,36 @@ For example:
 - `{Test} Driver Update` → `Driver Update`
 
 Items that have no detectable prefix are skipped.
+
+### Add Suffix
+
+Appends text to the end of each item's display name. You provide the suffix text — no bracket formatting is applied. Useful for adding environment tags or version markers.
+
+For example, with suffix ` - PROD`:
+- `My Compliance Policy` → `My Compliance Policy - PROD`
+
+### Remove Suffix
+
+Strips a specified text suffix from the end of each item's display name. You provide the exact suffix text to remove.
+
+For example, with suffix ` - PROD`:
+- `My Compliance Policy - PROD` → `My Compliance Policy`
+
+Items that do not end with the specified suffix are skipped.
+
+### Find & Replace
+
+Replaces all occurrences of a specified string in each item's display name with a replacement string. Useful for renaming conventions that have changed across many items.
+
+For example, find `OLD` replace with `NEW`:
+- `[OLD] My Policy` → `[NEW] My Policy`
+- `Settings OLD v2` → `Settings NEW v2`
+
+The match is case-sensitive.
+
+### Description
+
+Replaces the **description field** of each staged item with the text you provide. This does not affect the display name.
 
 ---
 
@@ -114,11 +140,14 @@ Remove items you don't want to rename:
 
 ### 4. Configure the Rename Operation
 
-1. **Select a mode** from the dropdown (Add Prefix, Description, or Remove Prefix).
+1. **Select a mode** from the dropdown.
 2. **Enter the text** in the text box:
-   - For **Add Prefix**: type the prefix text (e.g., `IT`, `PROD`, `Test`).
-   - For **Description**: type the new description text.
-   - For **Remove Prefix**: no text input is needed — the field is disabled.
+   - **Add Prefix**: type the prefix text (e.g., `IT`, `PROD`, `Test`).
+   - **Remove Prefix**: no text input needed.
+   - **Add Suffix**: type the suffix text.
+   - **Remove Suffix**: type the exact suffix to strip.
+   - **Find & Replace**: type the text to find and the replacement text.
+   - **Description**: type the new description text.
 3. If using **Add Prefix**, click the **Format** button to choose between parentheses, square brackets, or curly brackets.
 
 ### 5. Apply the Rename
@@ -137,21 +166,23 @@ After completion, a summary shows the number of successfully renamed items and a
 
 ### Search & Staging Card
 
-| Button | Icon | Description |
-|---|---|---|
-| **Search** | 🔍 | Search for resources matching the text in the search box |
-| **List All** | 📋 | Load all supported resources from the tenant |
-| **Clear Selected** | ➖ | Remove selected rows from the staging area |
-| **Clear All** | ✖ | Remove all rows from the staging area |
-| **Clear Log** | 🗑 | Clear the log console panel |
+| Button | Description |
+|---|---|
+| Search box | Enter a query to filter items by name |
+| **Search** | Execute the search against the tenant |
+| **List All** | Load all supported resources from the tenant |
+| **Clear Selected** | Remove selected rows from the staging area |
+| **Clear All** | Remove all rows from the staging area |
+| **Clear Log** | Clear the log console panel |
+| **Export CSV** | Export the current grid contents to a CSV file |
 
 ### Rename Configuration Card
 
 | Control | Description |
 |---|---|
-| **Mode dropdown** | Select between Add Prefix, Description, or Remove Prefix |
-| **Text box** | Enter the prefix text or description (disabled for Remove Prefix mode) |
-| **Format** | Choose the bracket style for prefixes (only visible in Add Prefix mode) |
+| **Mode dropdown** | Select the rename mode |
+| **Text box(es)** | Enter the prefix/suffix/find/replace/description text |
+| **Format** | Choose the bracket style for prefixes (Add Prefix mode only) |
 | **Update** | Apply the rename operation to all staged items |
 
 ---
@@ -174,4 +205,5 @@ You can select log entries and use **Clear Log** to reset the console.
 - **Use Search to target specific items.** This is especially useful in large tenants where List All may return hundreds of resources.
 - **Combine modes for cleanup.** Use Remove Prefix first to strip old prefixes, then Add Prefix to apply a new consistent naming standard.
 - **Prefix replacement is automatic.** If a policy already has a bracketed prefix, Add Prefix replaces it rather than adding a second one — no need to Remove Prefix first.
-- **Description mode is independent.** Updating descriptions does not affect display names, so you can safely use it alongside prefix operations.
+- **Find & Replace is case-sensitive.** Make sure the search text matches the casing in your policy names exactly.
+- **Description mode is independent.** Updating descriptions does not affect display names.

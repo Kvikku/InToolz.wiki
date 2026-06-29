@@ -1,6 +1,6 @@
 # JSON Import / Export Page
 
-The JSON Import / Export page lets you back up Intune policies to local JSON files and restore them into any tenant later. It uses a staging area model — items are loaded from a tenant or from JSON files into a grid where you can review them, then either export them to disk or import them into a destination tenant.
+The JSON Import / Export page lets you back up Intune policies and Entra groups to local JSON files and restore them into any tenant later. It uses a staging area model — items are loaded from a tenant or from JSON files into a grid where you can review them, then either export them to disk or import them into a destination tenant.
 
 ## Prerequisites
 
@@ -19,6 +19,7 @@ The JSON page supports backing up and restoring the following resource types:
 | Compliance | Device Compliance | `devicecompliance.json` |
 | Enrollment | Apple BYOD Enrollment Profiles | `applebyodenrollment.json` |
 | Filters | Assignment Filters | `assignmentfilter.json` |
+| Identity | Entra Security Groups | `entragroup.json` |
 | Scripts | PowerShell Scripts | `powershellscript.json` |
 | Scripts | Proactive Remediations (Remediation Scripts) | `proactiveremediation.json` |
 | Scripts | macOS Shell Scripts | `macosshellscript.json` |
@@ -29,6 +30,8 @@ The JSON page supports backing up and restoring the following resource types:
 | Updates | Windows Quality Update Profiles | `windowsqualityupdateprofile.json` |
 
 Each content type is stored in its own JSON file when exporting.
+
+> **Note on Entra groups:** Export captures the group's display name, description, and dynamic membership rule (if applicable). Group members and existing assignments are **not** exported. When importing, a new group is created — it will not have any members until you add them.
 
 ## Page Layout
 
@@ -52,7 +55,7 @@ There are two ways to populate the staging area:
 - **Search** — Type a query into the search box and click the search icon or press Enter to filter resources by name.
 
 **From JSON files (offline):**
-- Click **Import from Folder** and select a folder containing previously exported JSON files. The page reads all recognized files (e.g. `settingscatalog.json`, `devicecompliance.json`) and loads their items into the staging area.
+- Click **Import from Folder** and select a folder containing previously exported JSON files. The page reads all recognized files (e.g. `settingscatalog.json`, `entragroup.json`) and loads their items into the staging area.
 
 > **Note:** If the staging area already contains items when importing from a folder, you will be prompted to confirm replacing them.
 
@@ -63,7 +66,7 @@ Each row in the data grid shows:
 | Column | Description |
 |---|---|
 | Name | The display name of the resource |
-| Type | The category (e.g., Settings Catalog, Device Compliance) |
+| Type | The category (e.g., Settings Catalog, Entra Security Group) |
 | Platform | The target platform (e.g., Windows, macOS) |
 | ID | The unique Microsoft Graph identifier |
 | Description | The resource description, if available |
@@ -120,19 +123,20 @@ After completion:
 | Button | Description |
 |---|---|
 | Search box | Enter a query to filter items by name |
-| Search | Execute the search against the source tenant |
-| List All | Load all resources of all supported content types from the source tenant |
-| Clear Selected | Remove selected rows from the staging area |
-| Clear All | Remove all items from the staging area |
-| Clear Log | Clear the log console panel |
+| **Search** | Execute the search against the source tenant |
+| **List All** | Load all resources of all supported content types from the source tenant |
+| **Clear Selected** | Remove selected rows from the staging area |
+| **Clear All** | Remove all items from the staging area |
+| **Clear Log** | Clear the log console panel |
+| **Export CSV** | Export the current staging area to a CSV file |
 
 ### JSON Actions Card
 
 | Button | Description |
 |---|---|
-| Export to Folder | Fetch full policy data and save one JSON file per content type to a selected folder |
-| Import from Folder | Load items from a folder of previously exported JSON files into the staging area |
-| Import to [tenant] | Create policies in the destination tenant from the staged JSON data |
+| **Export to Folder** | Fetch full policy data and save one JSON file per content type to a selected folder |
+| **Import from Folder** | Load items from a folder of previously exported JSON files into the staging area |
+| **Import to [tenant]** | Create policies in the destination tenant from the staged JSON data |
 
 ## Tenant Status Bar
 
@@ -187,8 +191,9 @@ You can select log entries and use **Clear Log** to reset the console.
 ## Tips
 
 - **No tenant needed to browse exports.** You can use *Import from Folder* to load and review previously exported JSON files without authenticating to any tenant.
-- **Export includes full policy data.** Unlike simple metadata exports, the JSON export fetches the complete Graph API representation of each policy, so it can be faithfully recreated in another tenant.
-- **One file per content type.** Exports create separate files (e.g., `settingscatalog.json`, `devicecompliance.json`) so you can selectively import only the types you need.
+- **Export includes full policy data.** The JSON export fetches the complete Graph API representation of each policy, so it can be faithfully recreated in another tenant.
+- **One file per content type.** Exports create separate files so you can selectively import only the types you need.
+- **Entra groups: members are not exported.** When you import an Entra group, a new empty group is created. Membership must be managed separately.
 - **Overwrite warning.** Exporting to a folder that already contains JSON files will overwrite files with the same names.
 - **Check the failure summary.** After importing to a tenant, scroll to the bottom of the log console for a detailed failure summary listing every item that failed and why.
 - **Windows Update licensing.** If importing Windows Update policies fails, verify that the destination tenant has Windows E3 or E5 licensing enabled.
